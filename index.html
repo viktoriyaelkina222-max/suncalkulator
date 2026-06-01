@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Астрокалькулятор — Родовые блоки Солнца | Виктория Елькина</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5EFE6;
+    --warm: #EDE0CE;
+    --sand: #D4BFA0;
+    --gold: #C4A97D;
+    --deep-gold: #9E7E54;
+    --brown: #5C3D2E;
+    --text: #2C1F14;
+    --text-light: #6B5040;
+    --white: #FDFAF6;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, #2C1F14 0%, #5C3D2E 45%, #9E7E54 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(196,169,125,0.15);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 6s ease-in-out infinite;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 900px; height: 900px;
+    border-radius: 50%;
+    border: 1px solid rgba(196,169,125,0.07);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 6s ease-in-out infinite 1.5s;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1.04); opacity: 0.5; }
+  }
+
+  .sun-symbol {
+    font-size: 48px;
+    color: var(--gold);
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+    animation: glow 3s ease-in-out infinite;
+  }
+
+  @keyframes glow {
+    0%, 100% { text-shadow: 0 0 20px rgba(196,169,125,0.4); }
+    50% { text-shadow: 0 0 50px rgba(196,169,125,0.9), 0 0 80px rgba(196,169,125,0.3); }
+  }
+
+  .hero-tag {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 7vw, 72px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--white);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(245,239,230,0.65);
+    text-align: center;
+    max-width: 480px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 48px;
+  }
+
+  .scroll-hint {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  .scroll-hint::after {
+    content: '↓';
+    font-size: 20px;
+  }
+
+  /* SELECTOR SECTION */
+  .section {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 72px 24px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 300;
+    text-align: center;
+    margin-bottom: 12px;
+    color: var(--brown);
+  }
+
+  .section-sub {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ZODIAC GRID */
+  .zodiac-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  @media (max-width: 500px) {
+    .zodiac-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .sign-btn {
+    background: var(--white);
+    border: 1.5px solid var(--warm);
+    border-radius: 12px;
+    padding: 18px 12px 14px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Jost', sans-serif;
+  }
+
+  .sign-btn:hover {
+    border-color: var(--gold);
+    background: var(--warm);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(92,61,46,0.1);
+  }
+
+  .sign-btn.active {
+    border-color: var(--deep-gold);
+    background: linear-gradient(135deg, var(--warm), var(--cream));
+    box-shadow: 0 8px 32px rgba(158,126,84,0.2);
+    transform: translateY(-2px);
+  }
+
+  .sign-emoji {
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .sign-name {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+
+  .sign-dates {
+    font-size: 10px;
+    color: var(--text-light);
+  }
+
+  /* RESULT CARD */
+  .result-card {
+    display: none;
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(92,61,46,0.12);
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .result-header {
+    background: linear-gradient(135deg, var(--brown), var(--deep-gold));
+    padding: 36px 36px 28px;
+    text-align: center;
+  }
+
+  .result-sign-icon {
+    font-size: 52px;
+    margin-bottom: 12px;
+    display: block;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2));
+  }
+
+  .result-sign-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .result-sign-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .result-tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(245,239,230,0.6);
+  }
+
+  .result-body {
+    padding: 36px;
+  }
+
+  .result-block {
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--warm);
+  }
+
+  .result-block:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+
+  .block-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--deep-gold);
+    font-weight: 500;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .block-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--warm);
+  }
+
+  .block-text {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text);
+  }
+
+  .block-text strong {
+    color: var(--brown);
+    font-weight: 500;
+  }
+
+  /* SELLING SECTION */
+  .cta-section {
+    background: linear-gradient(160deg, #2C1F14, #5C3D2E);
+    padding: 72px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '☀';
+    position: absolute;
+    font-size: 400px;
+    color: rgba(196,169,125,0.04);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    line-height: 1;
+  }
+
+  .cta-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .cta-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 5vw, 52px);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+
+  .cta-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .cta-text {
+    font-size: 15px;
+    color: rgba(245,239,230,0.7);
+    line-height: 1.8;
+    margin-bottom: 36px;
+  }
+
+  .promo-badge {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(196,169,125,0.12);
+    border: 1px solid rgba(196,169,125,0.3);
+    border-radius: 12px;
+    padding: 16px 28px;
+    margin-bottom: 32px;
+  }
+
+  .promo-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(245,239,230,0.5);
+    margin-bottom: 6px;
+  }
+
+  .promo-code-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .promo-code {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+
+  .promo-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .price-old {
+    font-size: 12px;
+    color: rgba(245,239,230,0.4);
+    text-decoration: line-through;
+  }
+
+  .price-new {
+    font-size: 18px;
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold), var(--deep-gold));
+    color: var(--white);
+    text-decoration: none;
+    padding: 18px 48px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 32px rgba(158,126,84,0.35);
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 48px rgba(158,126,84,0.5);
+  }
+
+  .cta-note {
+    margin-top: 20px;
+    font-size: 12px;
+    color: rgba(245,239,230,0.35);
+    line-height: 1.6;
+  }
+
+  /* AUTHOR */
+  .author-section {
+    background: var(--warm);
+    padding: 56px 24px;
+    text-align: center;
+  }
+
+  .author-inner {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .author-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--brown);
+    margin-bottom: 6px;
+  }
+
+  .author-title {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--deep-gold);
+    margin-bottom: 20px;
+  }
+
+  .author-text {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.75;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--text);
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  .footer-inner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .footer-legal {
+    font-size: 11px;
+    color: rgba(245,239,230,0.4);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .footer-link {
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+  }
+
+  .footer-link:hover { color: var(--sand); }
+
+  .footer-divider {
+    width: 40px;
+    height: 1px;
+    background: rgba(245,239,230,0.15);
+    margin: 16px auto;
+  }
+
+  /* divider ornament */
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 18px;
+    margin: 8px 0 32px;
+    opacity: 0.5;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Астрокалькулятор · Виктория Елькина</div>
+  <div class="sun-symbol">☀</div>
+  <h1>Родовые блоки<br><em>вашего Солнца</em></h1>
+  <p class="hero-sub">Узнайте, какие программы по отцовской линии мешают вам реализоваться в полную силу — и как это проявляется в жизни, теле и отношениях.</p>
+  <div class="scroll-hint">выберите знак</div>
+</section>
+
+<!-- SELECTOR -->
+<div class="section">
+  <h2 class="section-title">Ваше Солнце</h2>
+  <p class="section-sub">Это знак зодиака, который вы знаете как «свой» — по дате рождения. Выберите его ниже.</p>
+
+  <div class="zodiac-grid">
+    <button class="sign-btn" data-sign="aries" onclick="showResult('aries')">
+      <span class="sign-emoji">♈</span>
+      <span class="sign-name">Овен</span>
+      <span class="sign-dates">21.03 — 19.04</span>
+    </button>
+    <button class="sign-btn" data-sign="taurus" onclick="showResult('taurus')">
+      <span class="sign-emoji">♉</span>
+      <span class="sign-name">Телец</span>
+      <span class="sign-dates">20.04 — 20.05</span>
+    </button>
+    <button class="sign-btn" data-sign="gemini" onclick="showResult('gemini')">
+      <span class="sign-emoji">♊</span>
+      <span class="sign-name">Близнецы</span>
+      <span class="sign-dates">21.05 — 20.06</span>
+    </button>
+    <button class="sign-btn" data-sign="cancer" onclick="showResult('cancer')">
+      <span class="sign-emoji">♋</span>
+      <span class="sign-name">Рак</span>
+      <span class="sign-dates">21.06 — 22.07</span>
+    </button>
+    <button class="sign-btn" data-sign="leo" onclick="showResult('leo')">
+      <span class="sign-emoji">♌</span>
+      <span class="sign-name">Лев</span>
+      <span class="sign-dates">23.07 — 22.08</span>
+    </button>
+    <button class="sign-btn" data-sign="virgo" onclick="showResult('virgo')">
+      <span class="sign-emoji">♍</span>
+      <span class="sign-name">Дева</span>
+      <span class="sign-dates">23.08 — 22.09</span>
+    </button>
+    <button class="sign-btn" data-sign="libra" onclick="showResult('libra')">
+      <span class="sign-emoji">♎</span>
+      <span class="sign-name">Весы</span>
+      <span class="sign-dates">23.09 — 22.10</span>
+    </button>
+    <button class="sign-btn" data-sign="scorpio" onclick="showResult('scorpio')">
+      <span class="sign-emoji">♏</span>
+      <span class="sign-name">Скорпион</span>
+      <span class="sign-dates">23.10 — 21.11</span>
+    </button>
+    <button class="sign-btn" data-sign="sagittarius" onclick="showResult('sagittarius')">
+      <span class="sign-emoji">♐</span>
+      <span class="sign-name">Стрелец</span>
+      <span class="sign-dates">22.11 — 21.12</span>
+    </button>
+    <button class="sign-btn" data-sign="capricorn" onclick="showResult('capricorn')">
+      <span class="sign-emoji">♑</span>
+      <span class="sign-name">Козерог</span>
+      <span class="sign-dates">22.12 — 19.01</span>
+    </button>
+    <button class="sign-btn" data-sign="aquarius" onclick="showResult('aquarius')">
+      <span class="sign-emoji">♒</span>
+      <span class="sign-name">Водолей</span>
+      <span class="sign-dates">20.01 — 18.02</span>
+    </button>
+    <button class="sign-btn" data-sign="pisces" onclick="showResult('pisces')">
+      <span class="sign-emoji">♓</span>
+      <span class="sign-name">Рыбы</span>
+      <span class="sign-dates">19.02 — 20.03</span>
+    </button>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result-card" id="result-card">
+    <div class="result-header">
+      <span class="result-sign-icon" id="r-icon"></span>
+      <div class="result-sign-name">Солнце в <em id="r-name"></em></div>
+      <div class="result-tag">Родовые блоки · Отцовская линия</div>
+    </div>
+    <div class="result-body">
+      <div class="result-block">
+        <div class="block-label">Как это проявляется в жизни</div>
+        <p class="block-text" id="r-life"></p>
+      </div>
+      <div class="result-block">
+        <div class="block-label">В теле и жизненной силе</div>
+        <p class="block-text" id="r-body"></p>
+      </div>
+      <div class="result-block">
+        <div class="block-label">В отношениях</div>
+        <p class="block-text" id="r-relations"></p>
+      </div>
+      <div class="result-block">
+        <div class="block-label">В реализации и деньгах</div>
+        <p class="block-text" id="r-money"></p>
+      </div>
+      <div class="result-block">
+        <div class="block-label">Родовая программа по линии отца</div>
+        <p class="block-text" id="r-rod"></p>
+      </div>
+      <div class="result-block">
+        <div class="block-label">Ваша задача и направление</div>
+        <p class="block-text" id="r-task"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="cta-inner">
+    <div class="cta-eyebrow">Следующий шаг</div>
+    <h2 class="cta-title">Найти себя и <em>вернуть свою жизнь</em></h2>
+    <p class="cta-text">Этот калькулятор — только верхушка. Родовые программы Солнца — это один пласт. Дальше идут: ваши личные транзиты, дирекции, соляр, точки сборки в карте, конкретные периоды для действий.<br><br>
+    На консультации «Как найти себя и вернуть себе свою жизнь» мы разбираем именно вашу карту — без общих слов и шаблонов.</p>
+
+    <div class="promo-badge">
+      <div class="promo-label">Промокод на скидку</div>
+      <div class="promo-code-row">
+        <div class="promo-code">НАЙТИСЕБЯ</div>
+        <div class="promo-price">
+          <span class="price-old">12 000 ₽</span>
+          <span class="price-new">10 000 ₽</span>
+        </div>
+      </div>
+    </div>
+
+    <br>
+    <a href="https://taplink.cc/viktoriya_elkina/p/10df4d2/" class="cta-btn" target="_blank">Записаться на консультацию</a>
+    <p class="cta-note">Консультация проходит онлайн. Нужна дата, время и место рождения.<br>Количество мест ограничено.</p>
+  </div>
+</section>
+
+<!-- AUTHOR -->
+<section class="author-section">
+  <div class="author-inner">
+    <div class="author-name">Виктория Елькина</div>
+    <div class="author-title">Практикующий западный астролог</div>
+    <p class="author-text">Работаю с натальной картой, прогностической астрологией и родовыми программами. Говорю простым языком — без пафоса и общих слов. Помогаю понять свои периоды и выстроить конкретную стратегию.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-legal">
+      Самозанятый: Елькина Виктория Николаевна · ИНН: 632147092786
+    </div>
+    <a href="https://disk.yandex.ru/d/2qjvo0xlGiA_Vw" class="footer-link" target="_blank">Юридические документы</a>
+    <div class="footer-divider"></div>
+    <div class="footer-legal">© 2024 Виктория Елькина. Все права защищены.</div>
+  </div>
+</footer>
+
+<script>
+const data = {
+  aries: {
+    icon: '♈', name: 'Овне',
+    life: 'Сложно заявлять о себе первой — внутри есть готовность действовать, но что-то останавливает. Инициатива гасится ещё в зародыше, а потом наблюдаешь как другие делают то, что хотела сделать ты. Есть злость на себя за нерешительность. Энергия есть — но непонятно куда её направить.',
+    body: 'Головные боли и мигрени от подавленной активности. Проблемы с давлением — энергия не находит выхода. Воспалительные процессы как выражение подавленной силы. Усталость не от нагрузки, а от сдерживания себя.',
+    relations: 'В паре часто уступаешь инициативу — и потом злишься что всё идёт не так. Привлекаешь пассивных партнёров или наоборот — доминирующих, с которыми конкурируешь. Трудно отстаивать свои границы без агрессии.',
+    money: 'Деньги зарабатываются, но не в полную силу — как будто притормаживаешь себя на финишной прямой. Сложно первой назвать цену или предложить услугу. Много сил на старте — потом сдуваешься.',
+    rod: 'По линии отца не хватало права на лидерство, активные действия и прямое проявление силы. Мужчины в роду либо подавляли свою активность из страха — либо наоборот проявляли её разрушительно. Ты несёшь этот незакрытый вопрос: можно ли быть первой, можно ли занимать пространство.',
+    task: 'Научиться действовать первой — не ожидая разрешения. Занимать своё пространство без извинений. Направлять энергию в созидание, а не в борьбу с собой. Отделить здоровую активность от агрессии — первое ваша сила, второе её искажение.'
+  },
+  taurus: {
+    icon: '♉', name: 'Тельце',
+    life: 'Сложно позволить себе иметь — хорошие вещи, хорошую жизнь, достаток, который соответствует вашим желаниям. Внутри живёт убеждение что нужно заработать право на комфорт. Собственные таланты обесцениваются — кажется что то, что делаете это не настоящая ценность.',
+    body: 'Горло и щитовидная железа — место, где живёт невыраженный голос и нереализованный потенциал. Проблемы с шеей, нарушения обмена веществ. Кожа как граница между собой и миром. Тело как источник вины — сложно просто наслаждаться физическими ощущениями.',
+    relations: 'Притягивает партнёров, которые не ценят — потому что сама не знаете свою ценность. Трудно принимать подарки и знаки внимания — кажется, что не заслужили. Материальная сторона отношений вызывает тревогу.',
+    money: 'Потенциал есть — реализация тормозит. Трудно брать деньги за то, что даётся легко — кажется, что это не считается. Занижает чек. Работает много — получает меньше, чем заслуживает.',
+    rod: 'По линии отца не хватало материальной реализации и права на достаток. Мужчины в роду либо не умели зарабатывать и это было стыдом — либо зарабатывали через страдание и тяжёлый труд, не через таланты. Убеждение что деньги даются только через боль передалось по отцовской линии.',
+    task: 'Научиться принимать достаток как естественное состояние — не как награду за страдание. Монетизировать свои таланты без обесценивания. Позволить себе иметь красивую жизнь прямо сейчас. Найти голос — буквально и метафорически — и заявить о своей ценности.'
+  },
+  gemini: {
+    icon: '♊', name: 'Близнецах',
+    life: 'Идей много — реализация застревает. Начинаете несколько дел одновременно и не заканчиваете ни одного. Сложно выбрать одно направление и углубиться — страшно упустить всё остальное. Обесценивает собственный интеллект — кажется, что знаний недостаточно.',
+    body: 'Нервная система как первая жертва нереализованного потенциала. Дыхательная система — поверхностное дыхание, тревожность. Руки и плечи несут напряжение от многозадачности. Бессонница от нескончаемого ментального потока.',
+    relations: 'Общения много — настоящего контакта мало. Сложно говорить о глубоком и важном — уходит в лёгкость. Трудно оставаться, когда разговор требует настоящего присутствия.',
+    money: 'Деньги через слово и знания — правильный канал, но требует завершённости. Много начатых проектов которые не приносят доход. Трудно позиционировать себя — слишком много направлений. Рассеивание вместо концентрации.',
+    rod: 'По линии отца не хватало права говорить, учиться и выражать свой интеллект. Мужчины в роду либо были лишены образования — либо говорили одно, а делали другое. Тревожное мышление и рассеянность как наследство из системы, где думать вслух было небезопасно.',
+    task: 'Научиться завершать — одно дело до конца, прежде чем начинать следующее. Углубиться в одну тему и стать в ней настоящим экспертом. Доверять своему уму — он ценен. Превратить широту в силу, а не в рассеивание.'
+  },
+  cancer: {
+    icon: '♋', name: 'Раке',
+    life: 'Сложно выйти в мир и заявить о себе публично — безопаснее быть в тени. Реализация через заботу о других — но собственные амбиции остаются нереализованными. Трудно отделить своё призвание от роли мамы, жены, дочери. Публичность ощущается как угроза.',
+    body: 'Желудок и пищеварение реагируют на страх выхода в мир. Грудная клетка — зажатость в зоне сердца. Иммунитет снижается, когда долго не реализуетесь. Задержка жидкости как защитный слой.',
+    relations: 'В паре берёт роль мамы — заботится, кормит, держит всё вместе. Собственные потребности в реализации приносятся в жертву семье. Партнёр может не воспринимать вас как отдельную личность со своими амбициями.',
+    money: 'Деньги через заботу и помощь — правильный канал. Но трудно монетизировать, потому что помощь кажется должна быть бесплатной. Страх выйти со своим продуктом в публичное пространство.',
+    rod: 'По линии отца не хватало поддержки в реализации — отец либо не верил в возможности, либо сам не реализовался и передал этот страх. Убеждение что чувствительный человек не может быть успешным в мире — передалось по мужской линии.',
+    task: 'Научиться выходить в мир, не теряя чувствительности — это ваша сила, а не слабость. Монетизировать заботу и глубину — они ценны. Разделить семейную роль и профессиональную реализацию. Позволить себе иметь амбиции.'
+  },
+  leo: {
+    icon: '♌', name: 'Льве',
+    life: 'Огромный творческий потенциал, который не выходит — или выходит, но не в полную силу. Ждёт разрешения проявиться. Зависимость от чужого одобрения парализует — что если не примут, что если осудят. Прячет свой свет под маской скромности.',
+    body: 'Сердце и сердечно-сосудистая система как прямое отражение нереализованного Солнца. Спина и позвоночник — сутулость как физическое выражение «не смею занять место». Витальность снижена — нет блеска в глазах.',
+    relations: 'В паре часто играет вторую роль — поддерживает партнёра в его реализации, пренебрегая своей. Привлекает ярких доминирующих партнёров — и растворяется рядом с ними. Нуждается в восхищении, но боится его заслуживать.',
+    money: 'Публичность и личный бренд — правильный канал. Но страх быть увиденной тормозит. Трудно выйти со своим авторским продуктом. Деньги приходят меньше, чем заслуживает, потому что не занимает своё пространство в полную силу.',
+    rod: 'По линии отца не хватало права сиять и быть замеченным. Мужчины в роду либо подавляли своё величие — либо проявляли его через эго. Убеждение что выделяться опасно или нескромно — передалось через поколения.',
+    task: 'Научиться сиять без стыда — это ваша природа. Создавать и показывать не ради аплодисментов, а потому что внутри горит. Занять своё место в публичном пространстве. Отделить здоровое самовыражение от нарциссизма — первое ваша задача.'
+  },
+  virgo: {
+    icon: '♍', name: 'Деве',
+    life: 'Перфекционизм блокирует реализацию — всё должно быть идеально, прежде чем выйти в мир. Синдром самозванца очень громкий — кажется, что недостаточно квалифицирована, недостаточно знает. Много работает в тени — помогает другим реализовываться, а своё откладывает.',
+    body: 'Пищеварительная система как зеркало самокритики. Кишечник — место, где живёт непрожитая тревога о несовершенстве. Нервная система перегружена от постоянного анализа. Кожа реагирует на стресс. Иммунитет снижается от хронического самоедства.',
+    relations: 'Служит партнёру — делает всё идеально, но забывает о собственных потребностях. Критикует партнёра через призму тех же стандартов что и к себе. Выбирает партнёров, которым нужна помощь — и помогает вместо того, чтобы реализовываться.',
+    money: 'Профессионализм и качество — правильный канал. Но перфекционизм не даёт выпускать продукты и поднимать чек. Работает много — берёт мало. Синдром самозванца блокирует позиционирование как эксперта.',
+    rod: 'По линии отца не хватало права на ошибку и на несовершенную реализацию. Мужчины в роду либо были очень критичны к себе и другим — либо сами боялись выйти в мир из страха осуждения. Убеждение что нужно быть безупречным чтобы иметь право на место — передалось через мужскую линию.',
+    task: 'Научиться выпускать несовершенное — сделанное хорошо лучше, чем идеальное никогда. Позволить себе быть экспертом прямо сейчас — с теми знаниями, которые есть. Использовать аналитический ум как силу, а не как инструмент самокритики.'
+  },
+  libra: {
+    icon: '♎', name: 'Весах',
+    life: 'Сложно занять чёткую позицию и стоять на своём — всегда видит все стороны и боится обидеть. Реализация через других — помогает, поддерживает, организует для других то что хотела бы для себя. Откладывает собственные решения и проекты в ожидании подходящего момента.',
+    body: 'Почки как место, где живёт невысказанное несогласие. Поясница — опора которой не хватает изнутри. Гормональная система реагирует на дисбаланс — когда отдаёшь больше, чем получаешь. Витальность снижена в периоды, когда особенно теряете себя в угождении.',
+    relations: 'В паре теряет себя — подстраивается под партнёра настолько что забывает кто она. Партнёр как условие реализации — «когда у нас будет стабильность тогда займусь собой». Привлекает доминирующих партнёров — потому что сама не занимает своё место.',
+    money: 'Партнёрство и красота — правильные каналы. Но нерешительность тормозит. Трудно устанавливать цены — кажется, что это неловко. Ждёт идеального момента, который никогда не наступает.',
+    rod: 'По линии отца не хватало баланса между силой и дипломатией — мужчины в роду либо были слишком мягкими и не умели отстаивать себя, либо решали конфликты через давление. Убеждение что иметь собственное мнение — значит создавать конфликт — передалось по мужской линии.',
+    task: 'Научиться занимать чёткую позицию — это не эгоизм, это зрелость. Реализовываться, не дождавшись идеальных условий. Принимать решения в разумные сроки. Выстраивать партнёрства из внутренней целостности, а не из страха одиночества.'
+  },
+  scorpio: {
+    icon: '♏', name: 'Скорпионе',
+    life: 'Огромная внутренняя сила, которую трудно направить в реализацию — страшно выйти полностью, потому что это значит быть уязвимой. Скрывает свои настоящие амбиции и желания — показывает миру меньше, чем есть внутри. Сила проявляется через контроль и влияние, а не через открытое творчество.',
+    body: 'Репродуктивная и выделительная системы. Иммунитет как отражение того насколько позволяете себе быть настоящей. Психосоматика очень выражена — тело буквально держит то, что не реализовано.',
+    relations: 'Власть и контроль в отношениях вместо открытой реализации рядом. Боится показать настоящие амбиции партнёру — страх отвергнутости. Трудно быть уязвимой в реализации.',
+    money: 'Работа с чужими ресурсами и трансформационные практики — правильные каналы. Но страх быть увиденной в полную силу тормозит. Блок на монетизацию глубинных знаний.',
+    rod: 'По линии отца были ситуации, где сила и реализация были опасны — предательство в момент уязвимости, наказание за проявление амбиций, или мужчины в роду скрывали свою силу. Убеждение что быть видимым в своей силе значит быть атакованным — передалось по мужской линии.',
+    task: 'Научиться выходить в полную силу — доверяя что уязвимость в реализации это не слабость. Монетизировать глубину и трансформационный дар. Открыть свои настоящие амбиции — сначала себе, потом миру.'
+  },
+  sagittarius: {
+    icon: '♐', name: 'Стрельце',
+    life: 'Много идей и планов — мало завершённых проектов. Грандиозные амбиции, которые не воплощаются, потому что следующая идея всегда кажется лучше. Сложно сфокусироваться и довести до результата. Реализация через поиск смысла — но смысл всё время меняется.',
+    body: 'Бёдра и печень — место, где живёт нереализованная экспансия. Тело чувствует себя лучше в движении и на природе. Лишний вес как непроявленная энергия расширения. Витальность высокая когда есть цель и падает когда цели нет.',
+    relations: 'Партнёр должен разделять ценности и вдохновлять — иначе скучно и хочется уйти. Трудно строить долгосрочное — всегда манит следующий горизонт. Идеализирует партнёра и отношения.',
+    money: 'Знания и широкая аудитория — правильный канал. Финансовый оптимизм без расчёта. Деньги приходят через обучение и путешествия — но нужна система. Трудно строить долгосрочную финансовую стратегию — скучно.',
+    rod: 'По линии отца не хватало свободы реализации и права на масштаб. Мужчины в роду либо были ограничены в своих амбициях — либо сами разбрасывались не завершая. Жажда экспансии как компенсация того, что в роду было слишком тесно.',
+    task: 'Научиться завершать — масштаб реализуется через глубину, а не через широту. Выбрать одно большое направление и идти в него. Найти философию, которая укореняет. Сочетать свободу и ответственность — они не противоречат друг другу.'
+  },
+  capricorn: {
+    icon: '♑', name: 'Козероге',
+    life: 'Работает много — ощущения реализации нет. Строит правильную карьеру вместо своей. Откладывает настоящие амбиции на потом — сначала стабильность, потом мечты. Страх неудачи на виду у всех парализует. Перфекционизм и чрезмерная серьёзность убивают радость от достижений.',
+    body: 'Суставы и кости — место, где живёт подавленная тяжесть ответственности. Зубы и кожа. Депрессивные состояния как сигнал что идёте не своим путём. Хроническая усталость от несоответствия себе.',
+    relations: 'Партнёр как деловой союзник — всё очень серьёзно и функционально. Трудно расслабиться и просто быть рядом без повестки. Откладывает отношения ради карьеры или держится за них как за стабильность пока реализация стоит.',
+    money: 'Дисциплина и профессионализм — правильный канал. Деньги приходят, но удовлетворения от них мало. Работает на чужие цели — не на свои. Деньги как мерило ценности, а не как результат реализации.',
+    rod: 'По линии отца была очень тяжёлая ответственность — мужчины в роду несли бремя, которое было не по силам, или работали всю жизнь не получая признания и радости. Убеждение что реализация — это тяжёлый долгий путь без радости — передалось по мужской линии.',
+    task: 'Построить карьеру, которая совпадает с тем, кто вы есть — не просто успешную, а свою. Позволить достижениям приносить радость, а не только означать следующую ступень. Работать из призвания, а не из страха.'
+  },
+  aquarius: {
+    icon: '♒', name: 'Водолее',
+    life: 'Уникальные идеи, которые не реализуются — страшно что не поймут, осудят, отвергнут за нестандартность. Прячет свою оригинальность под маской нормальности. Реализуется в коллективах, но теряет авторство. Или бунтует против всего без созидательного направления.',
+    body: 'Нервная система и кровообращение. Голени и щиколотки. Диссоциация когда не позволяете себе быть собой — уходите в голову. Витальность снижена когда живёте по чужим правилам.',
+    relations: 'Трудно в традиционных форматах отношений — нужна свобода и пространство. Эмоциональная дистанция как привычная защита. Реализация важнее близости — и это создаёт одиночество.',
+    money: 'Нестандартные форматы и технологии — правильный канал. Но страх быть непонятой тормозит монетизацию уникальных идей. Деньги через сообщества работают хорошо — если позволить себе лидировать в них.',
+    rod: 'По линии отца не было права быть другим — мужчины в роду либо были вынуждены подавлять свою уникальность, либо их инакомыслие жестоко подавлялось системой. Убеждение что быть собой — значит быть отвергнутым — передалось по мужской линии.',
+    task: 'Реализовать свои уникальные идеи — не несмотря на нестандартность, а именно через неё. Найти свою аудиторию, которая ценит именно это. Стать лидером в своём нестандартном направлении. Превратить бунт в созидание.'
+  },
+  pisces: {
+    icon: '♓', name: 'Рыбах',
+    life: 'Огромный творческий и духовный потенциал, который не находит воплощения — уходит в мечты и фантазии. Реализация откладывается, потому что реальность кажется слишком грубой для тонких идей. Сложно монетизировать — духовное и творческое кажется не должно стоить денег.',
+    body: 'Ноги и лимфатическая система. Иммунитет как отражение того насколько воплощаете себя в мире. Склонность к аддикциям как замена реализации. Витальность напрямую зависит от наличия творческого и духовного выхода.',
+    relations: 'Растворяется в партнёре — его путь становится её путём. Спасательство вместо реализации. Привлекает людей, которым нужна помощь и отдаёт им то, что предназначалось для собственного пути.',
+    money: 'Творчество и помощь другим — правильные каналы. Но убеждение что духовное не может стоить денег блокирует. Деньги утекают — трудно удерживать. Монетизация через служение и красоту работает, когда нет блока на получение.',
+    rod: 'По линии отца не хватало права на творчество и духовную реализацию — мужчины в роду либо подавляли тонкость и чувствительность как слабость, либо сами не воплощали свои мечты уходя в иллюзии. Убеждение что мечты не для этого мира — передалось по мужской линии.',
+    task: 'Воплотить мечты в реальность — именно здесь и сейчас, не когда-нибудь. Монетизировать творческий и духовный дар без стыда. Выстроить границы, которые защищают путь, а не закрывают от мира.'
+  }
+};
+
+function showResult(sign) {
+  // Update active button
+  document.querySelectorAll('.sign-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`[data-sign="${sign}"]`).classList.add('active');
+
+  const d = data[sign];
+  document.getElementById('r-icon').textContent = d.icon;
+  document.getElementById('r-name').textContent = d.name;
+  document.getElementById('r-life').textContent = d.life;
+  document.getElementById('r-body').textContent = d.body;
+  document.getElementById('r-relations').textContent = d.relations;
+  document.getElementById('r-money').textContent = d.money;
+  document.getElementById('r-rod').textContent = d.rod;
+  document.getElementById('r-task').textContent = d.task;
+
+  const card = document.getElementById('result-card');
+  card.style.display = 'block';
+  card.style.animation = 'none';
+  card.offsetHeight; // reflow
+  card.style.animation = 'fadeUp 0.5s ease forwards';
+
+  setTimeout(() => {
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+</script>
+</body>
+</html>
